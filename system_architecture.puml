@@ -1,0 +1,125 @@
+@startuml DocCure_Architecture_Diagram
+!theme plain
+title DocCure System - Architecture & Data Flow
+
+package "Django Application" {
+    package "Accounts Module" {
+        class User {
+            - username
+            - role (Doctor/Patient)
+            - email
+            - first_name
+            - last_name
+        }
+        class Profile {
+            - avatar
+            - phone
+            - dob
+            - address
+            - city
+            - specialization
+            - price_per_consultation
+            - is_available
+        }
+    }
+
+    package "Doctors Module" {
+        class Education {
+            - college
+            - degree
+            - year_of_completion
+        }
+        class Experience {
+            - institution
+            - designation
+            - from_year
+            - to_year
+        }
+        class Specialty {
+            - name
+            - description
+        }
+        class Review {
+            - rating (1-5)
+            - comment
+            - created_at
+        }
+    }
+
+    package "Bookings Module" {
+        class Booking {
+            - doctor_id
+            - patient_id
+            - appointment_date
+            - appointment_time
+            - status (pending/confirmed/completed/cancelled)
+            - unique_together: doctor + date + time
+        }
+        class Prescription {
+            - symptoms
+            - diagnosis
+            - medications
+            - notes
+            - created_at
+        }
+    }
+
+    package "Core Module" {
+        class Speciality {
+            - name
+            - description
+            - image
+            - is_active
+        }
+        class Review_Core {
+            - rating
+            - review
+            - created_at
+        }
+    }
+}
+
+package "Database" {
+    database "SQLite" {
+        table users
+        table profiles
+        table educations
+        table experiences
+        table specialties
+        table bookings
+        table prescriptions
+        table reviews
+    }
+}
+
+package "External Libraries" {
+    component "CKEditor" {
+        - Rich text for prescriptions
+        - Content editing
+    }
+    component "Django REST Framework" {
+        - API endpoints
+        - Serialization
+    }
+    component "Django Debug Toolbar" {
+        - Development diagnostics
+    }
+}
+
+User --> Profile: has_one
+User --> Education: has_many
+User --> Experience: has_many
+User --> Specialty: many_to_many
+User --> Booking: as_doctor_or_patient
+Booking --> Prescription: has_one
+Booking --> Review_Core: has_one
+Specialty --> Speciality: references
+Review --> User: doctor_and_patient
+Review_Core --> User: doctor_and_patient
+
+Booking --> SQLite: persists
+Prescription --> CKEditor: uses
+User --> "Django REST Framework": serializes
+Accounts Module --> "Django Debug Toolbar": debugs
+
+@enduml

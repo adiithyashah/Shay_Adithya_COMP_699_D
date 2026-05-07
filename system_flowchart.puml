@@ -1,0 +1,130 @@
+@startuml DocCure_System_Flowchart
+!theme plain
+title DocCure Medical Appointment System - Flowchart
+
+start
+
+:User Visits Website;
+
+if (User Logged In?) then (No)
+    :Display Login/Register;
+    :Enter Credentials;
+    if (Account Exists?) then (No)
+        :Create New Account;
+        :Select Role: Doctor or Patient;
+    else (Yes)
+    endif
+    :Login Successfully;
+else (Yes)
+endif
+
+if (User Role?) then (Doctor)
+    :Doctor Dashboard;
+    :View Profile;
+    repeat
+        if (Action?) then (Edit Profile)
+            :Update Medical Info;
+            :Add Specialties;
+            :Set Availability;
+            :Update Pricing;
+        else if (View Appointments) then
+            :List All Appointments;
+            if (Appointment Status?) then (Pending)
+                :Confirm/Reject;
+            else if (Completed)
+                :Create Prescription;
+                :Add Diagnosis;
+                :Add Medications;
+                :Save Prescription;
+            else if (Cancelled)
+                :Mark Cancelled;
+            endif
+        else if (View Reviews) then
+            :Display Patient Reviews;
+            :Check Ratings;
+        else if (Logout) then
+            :Logout;
+            stop
+        endif
+    repeat while (Continue?)
+    
+else if (Patient)
+    :Patient Dashboard;
+    :View Profile;
+    repeat
+        if (Action?) then (Search Doctors)
+            :Enter Search Criteria;
+            if (Search By?) then (Specialty)
+                :Filter by Specialization;
+            else if (City)
+                :Filter by Location;
+            else if (Symptoms)
+                :Filter by Symptoms;
+            endif
+            :Display Doctor List;
+            :Select Doctor;
+            :View Doctor Profile;
+            :Check Reviews;
+            :Check Availability;
+        else if (Book Appointment)
+            :Select Date;
+            :Select Time Slot;
+            if (Slot Available?) then (Yes)
+                :Confirm Booking;
+                :Appointment Status = Pending;
+                :Send Notification;
+            else (No)
+                :Show Error: Slot Taken;
+            endif
+        else if (View My Appointments)
+            :List Appointments;
+            if (Appointment Status?) then (Pending)
+                :Wait for Confirmation;
+            else if (Confirmed)
+                :Prepare for Appointment;
+            else if (Completed)
+                :View Prescription;
+                :Submit Review;
+                :Rate Doctor (1-5);
+                :Add Comment;
+                :Save Review;
+            else if (Cancelled)
+                :Show Cancellation Details;
+            endif
+        else if (View Prescriptions)
+            :List All Prescriptions;
+            :View Medications;
+            :View Diagnosis;
+            :Download/Print;
+        else if (Logout) then
+            :Logout;
+            stop
+        endif
+    repeat while (Continue?)
+    
+else (Admin)
+    :Admin Dashboard;
+    repeat
+        if (Management?) then (Users)
+            :View All Users;
+            :Add/Edit/Delete;
+        else if (Appointments)
+            :Monitor Bookings;
+            :Check Status;
+        else if (Specialties)
+            :Manage Specialties;
+        else if (Reviews)
+            :View Reviews;
+            :Moderate Content;
+        else if (Reports)
+            :Generate Reports;
+        else if (Logout) then
+            :Logout;
+            stop
+        endif
+    repeat while (Continue?)
+endif
+
+stop
+
+@enduml

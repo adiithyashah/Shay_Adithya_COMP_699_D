@@ -1,0 +1,105 @@
+@startuml DocCure_Appointment_Sequence
+!theme plain
+title DocCure - Appointment Booking Sequence
+
+actor Patient
+participant "Web App" as Web
+participant "Booking System" as Booking
+participant "Database" as DB
+participant "Notification" as Notify
+actor Doctor
+
+Patient -> Web: Search for Doctors
+Web -> DB: Query by specialty/city
+DB --> Web: Return doctor list
+Web --> Patient: Display available doctors
+
+Patient -> Web: View Doctor Profile
+Web -> DB: Fetch doctor details
+DB --> Web: Doctor info + reviews
+Web --> Patient: Show profile
+
+Patient -> Web: Select date and time
+Web -> Booking: Check availability
+Booking -> DB: Query existing appointments
+DB --> Booking: Return appointments
+alt Slot is available
+    Booking --> Web: Slot available
+    Web --> Patient: Show confirmation
+else Slot is taken
+    Booking --> Web: Slot unavailable
+    Web --> Patient: Show error message
+end
+
+Patient -> Web: Confirm Booking
+Web -> Booking: Create appointment
+Booking -> DB: Insert Booking record
+alt Success
+    DB --> Booking: Booking created
+    Booking -> Notify: Send confirmation
+    Notify --> Doctor: Doctor notified
+    Notify --> Patient: Booking confirmed
+    Booking --> Web: Success response
+    Web --> Patient: Show confirmation
+else Database error
+    DB --> Booking: Error
+    Booking --> Web: Error response
+    Web --> Patient: Show error
+end
+
+Patient -> Web: Wait for appointment date
+Web -> Web: Monitor status
+
+Doctor -> Web: Login
+Web -> DB: Fetch pending appointments
+DB --> Web: Return pending bookings
+Web --> Doctor: Show pending list
+
+Doctor -> Web: View appointment
+Web -> DB: Fetch appointment details
+DB --> Web: Return details
+Web --> Doctor: Show appointment
+
+Doctor -> Web: Confirm appointment
+Web -> Booking: Update status
+Booking -> DB: Update status to 'confirmed'
+DB --> Booking: Updated
+Booking -> Notify: Send confirmation
+Notify --> Patient: Appointment confirmed
+Notify --> Doctor: Confirmed
+Booking --> Web: Success
+Web --> Doctor: Status updated
+
+Patient -> Web: View appointment (confirmed)
+Web -> DB: Fetch appointment
+DB --> Web: Return appointment
+Web --> Patient: Show confirmed appointment
+
+Patient -> Web: Attend appointment
+Web -> Web: Appointment date reached
+
+Doctor -> Web: Mark as completed
+Web -> Booking: Update status
+Booking -> DB: Update status to 'completed'
+DB --> Booking: Updated
+Booking --> Web: Success
+Web --> Doctor: Status updated
+
+Patient -> Web: View completed appointment
+Web -> DB: Fetch appointment
+DB --> Web: Return appointment
+Web --> Patient: Show completed status
+
+Patient -> Web: Submit Review & Prescription
+Web -> DB: Create review + prescription
+DB --> Booking: Link to booking
+Booking --> Web: Success
+Web --> Patient: Review submitted
+Web --> Doctor: New review notification
+
+Doctor -> Web: View prescription details
+Web -> DB: Fetch prescription
+DB --> Web: Return prescription data
+Web --> Doctor: Show prescription
+
+@enduml

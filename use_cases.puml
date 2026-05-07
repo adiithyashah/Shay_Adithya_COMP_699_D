@@ -1,0 +1,111 @@
+@startuml DocCure_Use_Cases
+!theme plain
+title DocCure - Use Case Diagram
+
+left to right direction
+
+actor Patient as P
+actor Doctor as D
+actor Admin as A
+actor "Guest User" as G
+
+rectangle "DocCure System" {
+    usecase "Register Account" as UC1
+    usecase "Login" as UC2
+    usecase "Manage Profile" as UC3
+    usecase "Upload Avatar" as UC4
+    usecase "Update Medical Info" as UC5
+    
+    usecase "Search Doctors" as UC6
+    usecase "Filter by Specialty" as UC7
+    usecase "Filter by Location" as UC8
+    usecase "View Doctor Profile" as UC9
+    usecase "Read Reviews" as UC10
+    
+    usecase "Book Appointment" as UC11
+    usecase "Select Date/Time" as UC12
+    usecase "Confirm Booking" as UC13
+    usecase "View Appointments" as UC14
+    usecase "Cancel Appointment" as UC15
+    
+    usecase "View Prescription" as UC16
+    usecase "Download Prescription" as UC17
+    usecase "Submit Review" as UC18
+    usecase "Rate Doctor" as UC19
+    
+    usecase "Add Education" as UC20
+    usecase "Add Experience" as UC21
+    usecase "Set Specialties" as UC22
+    usecase "Set Availability" as UC23
+    usecase "Set Consultation Price" as UC24
+    
+    usecase "View Patient Appointments" as UC25
+    usecase "Confirm Appointment" as UC26
+    usecase "Reject Appointment" as UC27
+    usecase "Create Prescription" as UC28
+    usecase "Add Diagnosis" as UC29
+    usecase "Add Medications" as UC30
+    
+    usecase "Manage Users" as UC31
+    usecase "Manage Specialties" as UC32
+    usecase "Manage Appointments" as UC33
+    usecase "View System Reports" as UC34
+    usecase "Moderate Reviews" as UC35
+}
+
+' Patient use cases
+P --> UC1: extend
+P --> UC2: use
+P --> UC3: use
+P --> UC4: extend
+P --> UC5: extend
+
+P --> UC6: use
+P --> UC7: extend
+P --> UC8: extend
+P --> UC9: use
+P --> UC10: use
+
+P --> UC11: use
+P --> UC12: extend
+P --> UC13: extend
+P --> UC14: use
+P --> UC15: use
+
+P --> UC16: use
+P --> UC17: extend
+P --> UC18: use
+P --> UC19: extend
+
+' Doctor use cases
+D --> UC1: extend
+D --> UC2: use
+D --> UC3: use
+D --> UC4: extend
+D --> UC5: extend
+
+D --> UC20: use
+D --> UC21: use
+D --> UC22: use
+D --> UC23: use
+D --> UC24: use
+
+D --> UC25: use
+D --> UC26: use
+D --> UC27: use
+D --> UC28: use
+D --> UC29: extend
+D --> UC30: extend
+
+' Admin use cases
+A --> UC31: use
+A --> UC32: use
+A --> UC33: use
+A --> UC34: use
+A --> UC35: use
+
+' Guest use cases
+G --> UC1: use
+G --> UC2: use
+
+@enduml

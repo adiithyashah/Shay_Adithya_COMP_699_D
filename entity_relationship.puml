@@ -1,0 +1,123 @@
+@startuml DocCure_ER_Diagram
+!theme plain
+title DocCure - Entity Relationship Diagram
+
+entity "User" as User {
+    * id: INT
+    * username: VARCHAR [UNIQUE]
+    * role: VARCHAR (doctor/patient)
+    * email: VARCHAR
+    first_name: VARCHAR
+    last_name: VARCHAR
+    registration_number: INT
+    password_hash: VARCHAR
+    is_active: BOOL
+    created_at: DATETIME
+}
+
+entity "Profile" as Profile {
+    * id: INT
+    * user_id: INT [FK]
+    avatar: BLOB
+    phone: VARCHAR
+    dob: DATE
+    about: TEXT
+    specialization: VARCHAR
+    gender: VARCHAR
+    address: TEXT
+    city: VARCHAR
+    state: VARCHAR
+    postal_code: VARCHAR
+    country: VARCHAR
+    price_per_consultation: DECIMAL
+    is_available: BOOL
+    blood_group: VARCHAR
+    allergies: TEXT
+    medical_conditions: TEXT
+}
+
+entity "Education" as Education {
+    * id: INT
+    * user_id: INT [FK]
+    college: VARCHAR
+    degree: VARCHAR
+    year_of_completion: INT
+}
+
+entity "Experience" as Experience {
+    * id: INT
+    * user_id: INT [FK]
+    institution: VARCHAR
+    from_year: INT
+    to_year: INT
+    working_here: BOOL
+    designation: VARCHAR
+}
+
+entity "Specialty" as Specialty {
+    * id: INT
+    name: VARCHAR [UNIQUE]
+    description: TEXT
+    image: BLOB
+    is_active: BOOL
+}
+
+entity "Booking" as Booking {
+    * id: INT
+    * doctor_id: INT [FK -> User]
+    * patient_id: INT [FK -> User]
+    appointment_date: DATE
+    appointment_time: TIME
+    booking_date: DATETIME
+    status: VARCHAR (pending/confirmed/completed/cancelled/no_show)
+    --
+    UNIQUE(doctor_id, appointment_date, appointment_time)
+}
+
+entity "Prescription" as Prescription {
+    * id: INT
+    * booking_id: INT [FK, UNIQUE]
+    * doctor_id: INT [FK]
+    * patient_id: INT [FK]
+    symptoms: TEXT
+    diagnosis: TEXT
+    medications: TEXT (rich text)
+    notes: TEXT
+    created_at: DATETIME
+    updated_at: DATETIME
+}
+
+entity "Review" as Review {
+    * id: INT
+    * doctor_id: INT [FK]
+    * patient_id: INT [FK]
+    * booking_id: INT [FK, UNIQUE]
+    rating: INT (1-5)
+    review: TEXT
+    created_at: DATETIME
+    updated_at: DATETIME
+}
+
+entity "Doctor_Specialty" as DoctorSpecialty {
+    * doctor_id: INT [FK]
+    * specialty_id: INT [FK]
+    --
+    PRIMARY_KEY(doctor_id, specialty_id)
+}
+
+' Relationships
+User ||--o{ Profile: has
+User ||--o{ Education: has
+User ||--o{ Experience: has
+User ||--o{ Booking: books_as_patient
+User ||--o{ Booking: receives_as_doctor
+User ||--o{ Prescription: gives_as_doctor
+User ||--o{ Prescription: receives_as_patient
+User ||--o{ Review: gives_as_patient
+User ||--o{ Review: receives_as_doctor
+User }o--|| DoctorSpecialty: has
+Specialty }o--|| DoctorSpecialty: assigned_to
+Booking ||--o{ Prescription: has
+Booking ||--|| Review: has
+
+@enduml
